@@ -70,7 +70,7 @@ for step in range(200):
 The gradients from `backward()` are compared with a numerical estimate.
 Each partial derivative is approximated by the central difference:
 
-$$\frac{\partial f}{\partial x_i} \approx \frac{f(x + h e_i) - f(x - h e_i)}{2h}$$
+$$\frac{\partial f}{\partial x_i} \approx \frac{f(x + h) - f(x - h)}{2h}$$
 
 Here $e_i$ is the vector with a 1 in position $i$ and 0 elsewhere.
 The error of this formula is of order $h^2$.
