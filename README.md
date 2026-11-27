@@ -13,29 +13,25 @@ It fills the `grad` of every tensor that took part in the computation.
 
 The engine supports:
 
-- addition, subtraction, negation and element-wise product, with broadcasting;
-- matrix product of 2-D tensors;
-- `exp`, `log` and `relu`;
-- `sum` over all entries or over one axis, and `mean`.
+- addition, subtraction, negation and element-wise product, with broadcasting
+- matrix product of 2-D tensors
+- `exp`, `log` and `relu`
+- `sum` over all entries or over one axis, and `mean`
 
 The `nn` module adds:
 
-- `Linear` and `MLP` layers;
-- `mse_loss` and `cross_entropy` (computed with the max shift, so it stays finite for large scores);
-- the `SGD` optimizer.
+- `Linear` and `MLP` layers
+- `mse_loss` and `cross_entropy` (computed with the max shift, so it stays finite for large scores)
+- the `SGD` optimizer
 
 ## Repository structure
 
 ```
-autograd/
+Autograd/
     engine.py      Tensor class and backward pass
-    nn.py          layers, losses and optimizer
-    gradcheck.py   numerical check of the gradients
-tests/
+    gradcheck.py   prints the gradient check error of each operation
+    nn.py          layers, losses and optimizer  
     test_engine.py tests of each operation
-    test_nn.py     tests of the layers, losses and training
-examples/
-    check_gradients.py  prints the gradient check error of each operation
 ```
 
 ## Installation
@@ -70,7 +66,7 @@ for step in range(200):
 The gradients from `backward()` are compared with a numerical estimate.
 Each partial derivative is approximated by the central difference:
 
-$$\frac{\partial f}{\partial x_i} \approx \frac{f(x + h) - f(x - h)}{2h}$$
+$$\frac{\partial f}{\partial x} \approx \frac{f(x + h) - f(x - h)}{2h}$$
 
 Here $e_i$ is the vector with a 1 in position $i$ and 0 elsewhere.
 The error of this formula is of order $h^2$.
